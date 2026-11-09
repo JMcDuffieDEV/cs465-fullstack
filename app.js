@@ -18,10 +18,13 @@ app.set('views', path.join(__dirname, 'app_server', 'views'));
 app.set('view engine', 'hbs');
 app.set('view options', { layout: 'layouts/layout' });
 
-// register handlebars partials (header, footer)
+// register the partials (header and footer)
 hbs.registerPartials(path.join(__dirname, 'app_server', 'views', 'partials'));
-// helper used by the partials to highlight the current page in the navigation
-hbs.registerHelper('eq', (a, b) => a === b);
+
+// "eq" lets the header and footer highlight the current page
+hbs.registerHelper('eq', function(a, b) {
+  return a === b;
+});
 
 app.use(logger('dev'));
 app.use(express.json());
