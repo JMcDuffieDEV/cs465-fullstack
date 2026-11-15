@@ -26,7 +26,7 @@ hbs.registerHelper('eq', function(a, b) {
   return a === b;
 });
 
-// "formatDate" turns an ISO date from the JSON into a readable date
+// formats the ISO start date in trips.json so it reads like "March 15, 2026"
 hbs.registerHelper('formatDate', function(d) {
   return new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 });
