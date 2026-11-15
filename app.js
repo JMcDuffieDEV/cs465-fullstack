@@ -26,6 +26,11 @@ hbs.registerHelper('eq', function(a, b) {
   return a === b;
 });
 
+// "formatDate" turns an ISO date from the JSON into a readable date
+hbs.registerHelper('formatDate', function(d) {
+  return new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+});
+
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
