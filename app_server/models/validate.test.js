@@ -1,4 +1,4 @@
-// Checks the schema rejects bad data. Runs offline: no database connection needed.
+// Check that the schema rejects bad data. This needs no database connection.
 const assert = require('assert');
 const Trip = require('./travlr');
 
@@ -9,7 +9,7 @@ const good = {
 };
 
 (async () => {
-await new Trip(good).validate(); // throws if a valid trip is rejected
+await new Trip(good).validate(); // Fails if a valid trip is rejected.
 
 
 const bad = {

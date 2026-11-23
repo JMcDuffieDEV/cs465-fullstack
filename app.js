@@ -5,7 +5,7 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var hbs = require('hbs');
 
-// connect to MongoDB and register the Trip model
+// Connect to MongoDB and register the Trip model.
 require('./app_server/models/db');
 
 var indexRouter = require('./app_server/routes/index');
@@ -17,20 +17,20 @@ var apiRouter = require('./app_server/routes/api');
 
 var app = express();
 
-// view engine setup
+// Set up Handlebars as the view engine.
 app.set('views', path.join(__dirname, 'app_server', 'views'));
 app.set('view engine', 'hbs');
 app.set('view options', { layout: 'layouts/layout' });
 
-// register the partials (header and footer)
+// Register the header and footer partials.
 hbs.registerPartials(path.join(__dirname, 'app_server', 'views', 'partials'));
 
-// "eq" lets the header and footer highlight the current page
+// Add an "eq" helper so the header and footer can highlight the current page.
 hbs.registerHelper('eq', function(a, b) {
   return a === b;
 });
 
-// formats the ISO start date in trips.json so it reads like "March 15, 2026"
+// Add a "formatDate" helper so a trip start date reads like "March 15, 2026".
 hbs.registerHelper('formatDate', function(d) {
   return new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 });
@@ -48,18 +48,18 @@ app.use('/rooms', roomsRouter);
 app.use('/meals', mealsRouter);
 app.use('/api', apiRouter);
 
-// catch 404 and forward to error handler
+// Send any unknown URL to the error handler as a 404.
 app.use(function(req, res, next) {
   next(createError(404));
 });
 
-// error handler
+// Show the error page for any error.
 app.use(function(err, req, res, next) {
-  // set locals, only providing error in development
+  // Only show the full error details in development.
   res.locals.message = err.message;
   res.locals.error = req.app.get('env') === 'development' ? err : {};
 
-  // render the error page
+  // Render the error page with the right status code.
   res.status(err.status || 500);
   res.render('error');
 });

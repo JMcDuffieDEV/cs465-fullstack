@@ -1,7 +1,6 @@
 var Trip = require('../models/travlr');
 
-// Loads the trips from MongoDB through the Mongoose Trip model and sends
-// them to the travel view.
+// Load the trips from MongoDB with the Trip model and send them to the travel view.
 async function travel(req, res, next) {
   try {
     var trips = await Trip.find({}).lean();

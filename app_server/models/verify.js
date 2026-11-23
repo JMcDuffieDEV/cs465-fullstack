@@ -1,4 +1,4 @@
-// Verifies the trips collection exists, holds the seed data and returns it as JSON.
+// Check that the trips collection holds the seed data and returns it as JSON.
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
@@ -12,7 +12,7 @@ const expected = JSON.parse(
 Mongoose.connection.once('connected', async () => {
     try {
         const docs = await Trip.find({}).lean();
-        const json = JSON.parse(JSON.stringify(docs)); // round-trip proves it is valid JSON
+        const json = JSON.parse(JSON.stringify(docs)); // Converting to JSON and back proves the data is valid JSON.
         assert.strictEqual(json.length, expected.length, 'trip count mismatch');
         for (const e of expected) {
             const t = json.find(d => d.code === e.code);

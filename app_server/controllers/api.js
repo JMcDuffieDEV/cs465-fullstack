@@ -1,6 +1,6 @@
 var Trip = require('../models/travlr');
 
-// GET /api/trips - every trip as JSON
+// Return every trip as JSON.
 async function tripsList(req, res) {
   try {
     var trips = await Trip.find({}).sort({ start: 1 }).lean();
@@ -10,7 +10,7 @@ async function tripsList(req, res) {
   }
 }
 
-// GET /api/trips/:code - one trip as JSON, or 404 if the code is unknown
+// Return one trip as JSON, or a 404 message if the trip code is unknown.
 async function tripsFindByCode(req, res) {
   try {
     var trip = await Trip.findOne({ code: req.params.code }).lean();
