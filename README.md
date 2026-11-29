@@ -8,7 +8,7 @@ Express + Handlebars site for the CS 465 full stack project, backed by MongoDB t
 3. `npm run seed` - empties the `trips` collection and loads `data/trips.json`
 4. `npm start` and open http://localhost:3000/travel
 
-## Database files (`app_server/models`)
+## Database files (`app_api/models`)
 - `db.js` - Mongoose connection, connection events and graceful shutdown
 - `travlr.js` - trip schema with validation (`code` unique, price and image format checks)
 - `seed.js` - loads `data/trips.json` into MongoDB
@@ -17,6 +17,8 @@ Express + Handlebars site for the CS 465 full stack project, backed by MongoDB t
 
 `npm test` runs validation, reseeds, then verifies.
 
-## JSON endpoints
+## REST API (`app_api`)
+The `/travel` page gets its trips from this API.
+
 - `GET /api/trips` - all trips, sorted by start date
-- `GET /api/trips/:code` - one trip (404 if the code doesn't exist)
+- `GET /api/trips/:tripCode` - a one-item array with the matching trip (404 if the code doesn't exist)

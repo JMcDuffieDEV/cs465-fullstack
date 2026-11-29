@@ -6,14 +6,14 @@ var logger = require('morgan');
 var hbs = require('hbs');
 
 // Connect to MongoDB and register the Trip model.
-require('./app_server/models/db');
+require('./app_api/models/db');
 
 var indexRouter = require('./app_server/routes/index');
 var usersRouter = require('./app_server/routes/users');
 var travelRouter = require('./app_server/routes/travel');
 var roomsRouter = require('./app_server/routes/rooms');
 var mealsRouter = require('./app_server/routes/meals');
-var apiRouter = require('./app_server/routes/api');
+var apiRouter = require('./app_api/routes/index');
 
 var app = express();
 
