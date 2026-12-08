@@ -1,22 +1,24 @@
 const fs = require('fs');
 const path = require('path');
 
-// Loading db.js connects to MongoDB and registers the Trip model.
+// Loading db.js connects to the database and sets up the Trip model.
 const Mongoose = require('./db');
 const Trip = require('./travlr');
 
-// Read the seed data from data/trips.json.
+// Read the starter trips from data/trips.json.
 const trips = JSON.parse(
     fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'trips.json'), 'utf8')
 );
 
-// Delete the existing trips, then insert the seed data.
+// Clear out the old trips, then add the starter ones.
 const seedDB = async () => {
     await Trip.deleteMany({});
+    // Rebuild any outdated index so trip codes really are unique.
+    await Trip.syncIndexes();
     await Trip.insertMany(trips);
 };
 
-// Seed once connected, then close the connection and exit.
+// Once we're connected, load the trips, close the connection, and exit.
 Mongoose.connection.once('connected', () => {
     seedDB()
         .then(() => console.log(`Seeded ${trips.length} trips into the trips collection`))

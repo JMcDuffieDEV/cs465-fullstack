@@ -7,14 +7,14 @@ const options = {
     }
 };
 
-// Request the trips from the API and send them to the travel view.
+// Ask our API for the trips, then show them on the travel page.
 const travel = async (req, res) => {
     await fetch(tripsEndpoint, options)
         .then(response => response.json())
         .then(json => {
             let message = null;
 
-            // Show a message if the API did not return a list or the list is empty.
+            // Tell the visitor if the lookup failed or there are no trips yet.
             if (!(json instanceof Array)) {
                 message = 'API lookup error';
                 json = [];

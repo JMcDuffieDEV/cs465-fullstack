@@ -1,57 +1,45 @@
 #!/usr/bin/env node
 
-/**
- * Module dependencies.
- */
+// Load the app and the tools needed to run a web server.
 
 var app = require('../app');
 var debug = require('debug')('travlr:server');
 var http = require('http');
 
-/**
- * Get port from environment and store in Express.
- */
+// Use the port from the settings, or 3000 if none is set.
 
 var port = normalizePort(process.env.PORT || '3000');
 app.set('port', port);
 
-/**
- * Create HTTP server.
- */
+// Create the web server.
 
 var server = http.createServer(app);
 
-/**
- * Listen on provided port, on all network interfaces.
- */
+// Start listening for visitors on that port.
 
 server.listen(port);
 server.on('error', onError);
 server.on('listening', onListening);
 
-/**
- * Normalize a port into a number, string, or false.
- */
+// Check the port value and put it in a form the server can use.
 
 function normalizePort(val) {
   var port = parseInt(val, 10);
 
   if (isNaN(port)) {
-    // named pipe
+    // Text that isn't a number is treated as a named pipe.
     return val;
   }
 
   if (port >= 0) {
-    // port number
+    // Zero or higher is a valid port number.
     return port;
   }
 
   return false;
 }
 
-/**
- * Event listener for HTTP server "error" event.
- */
+// Handle problems that come up while the server is starting.
 
 function onError(error) {
   if (error.syscall !== 'listen') {
@@ -62,7 +50,7 @@ function onError(error) {
     ? 'Pipe ' + port
     : 'Port ' + port;
 
-  // handle specific listen errors with friendly messages
+  // Explain the two most common problems in plain words.
   switch (error.code) {
     case 'EACCES':
       console.error(bind + ' requires elevated privileges');
@@ -77,9 +65,7 @@ function onError(error) {
   }
 }
 
-/**
- * Event listener for HTTP server "listening" event.
- */
+// Log where the server is listening once it's ready.
 
 function onListening() {
   var addr = server.address();

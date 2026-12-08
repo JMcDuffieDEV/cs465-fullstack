@@ -5,7 +5,7 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var hbs = require('hbs');
 
-// Connect to MongoDB and register the Trip model.
+// Connect to the database and set up the Trip model.
 require('./app_api/models/db');
 
 var indexRouter = require('./app_server/routes/index');
@@ -17,20 +17,20 @@ var apiRouter = require('./app_api/routes/index');
 
 var app = express();
 
-// Set up Handlebars as the view engine.
+// Tell Express to build our pages with Handlebars.
 app.set('views', path.join(__dirname, 'app_server', 'views'));
 app.set('view engine', 'hbs');
 app.set('view options', { layout: 'layouts/layout' });
 
-// Register the header and footer partials.
+// Load the header and footer that the pages share.
 hbs.registerPartials(path.join(__dirname, 'app_server', 'views', 'partials'));
 
-// Add an "eq" helper so the header and footer can highlight the current page.
+// This helper checks which page we're on, so the menu can highlight it.
 hbs.registerHelper('eq', function(a, b) {
   return a === b;
 });
 
-// Add a "formatDate" helper so a trip start date reads like "March 15, 2026".
+// This helper turns a start date into easy reading, like "March 15, 2026".
 hbs.registerHelper('formatDate', function(d) {
   return new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 });
@@ -41,6 +41,14 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Let the Angular admin site (on port 4200) call the API.
+app.use('/api', (req, res, next) => {
+  res.header('Access-Control-Allow-Origin', 'http://localhost:4200');
+  res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
+  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');
+  next();
+});
+
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/travel', travelRouter);
@@ -48,18 +56,18 @@ app.use('/rooms', roomsRouter);
 app.use('/meals', mealsRouter);
 app.use('/api', apiRouter);
 
-// Send any unknown URL to the error handler as a 404.
+// If no route matches the address, treat it as a "page not found" error.
 app.use(function(req, res, next) {
   next(createError(404));
 });
 
-// Show the error page for any error.
+// When something goes wrong, show the error page.
 app.use(function(err, req, res, next) {
-  // Only show the full error details in development.
+  // Show the technical details only while we're developing.
   res.locals.message = err.message;
   res.locals.error = req.app.get('env') === 'development' ? err : {};
 
-  // Render the error page with the right status code.
+  // Send the matching status code along with the error page.
   res.status(err.status || 500);
   res.render('error');
 });

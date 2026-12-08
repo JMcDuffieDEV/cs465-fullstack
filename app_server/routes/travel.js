@@ -2,7 +2,7 @@ var express = require('express');
 var router = express.Router();
 var controller = require('../controllers/travel');
 
-// Show the travel page.
+// Open the travel page.
 router.get('/', controller.travel);
 
 module.exports = router;

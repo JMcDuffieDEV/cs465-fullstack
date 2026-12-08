@@ -1,4 +1,4 @@
-// Render each main page. The "page" value tells the menu which link to highlight.
+// Show the main pages. The "page" value tells the menu what to highlight.
 
 function index(req, res) {
   res.render('index', { title: 'Home', page: 'index' });

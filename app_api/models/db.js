@@ -4,7 +4,7 @@ const readLine = require('readline');
 const host = process.env.DB_HOST || '127.0.0.1';
 const dbURI = `mongodb://${host}/travlr`;
 
-// Connect to MongoDB and log the error instead of crashing if it is not running.
+// Connect to the database. If that fails, log why and keep the app running.
 const connect = () => {
     setTimeout(() => {
         mongoose.connect(dbURI).catch(err => {
@@ -13,7 +13,7 @@ const connect = () => {
     }, 1000);
 };
 
-// Log connection events so problems are easy to spot.
+// Log each change in the connection, which helps when tracking down problems.
 mongoose.connection.on('connected', () => {
     console.log(`Mongoose connected to ${dbURI}`);
 });
@@ -26,7 +26,7 @@ mongoose.connection.on('disconnected', () => {
     console.log('Mongoose disconnected');
 });
 
-// Pass Ctrl+C through to Node on Windows so the shutdown steps below still run.
+// Windows handles Ctrl+C differently, so we pass it along to run the cleanup below.
 if (process.platform === 'win32') {
     const rl = readLine.createInterface({
         input: process.stdin,
@@ -37,33 +37,33 @@ if (process.platform === 'win32') {
     });
 }
 
-// Close the connection cleanly. Newer Mongoose returns a promise instead of taking a callback.
+// Close the database connection and note what caused the shutdown.
 const gracefulShutdown = async (msg) => {
     await mongoose.connection.close();
     console.log(`Mongoose disconnected through ${msg}`);
 };
 
-// Close the connection when nodemon restarts the app.
+// Clean up before nodemon restarts the app.
 process.once('SIGUSR2', async () => {
     await gracefulShutdown('nodemon restart');
     process.kill(process.pid, 'SIGUSR2');
 });
 
-// Close the connection when the app is stopped.
+// Clean up when we stop the app ourselves.
 process.on('SIGINT', async () => {
     await gracefulShutdown('app termination');
     process.exit(0);
 });
 
-// Close the connection when a container stops the app.
+// Clean up when a hosting service asks the app to stop.
 process.on('SIGTERM', async () => {
     await gracefulShutdown('app shutdown');
     process.exit(0);
 });
 
-// Start the first connection attempt.
+// Make the first connection.
 connect();
 
-// Register the Trip model so it is ready once this module is loaded.
+// Set up the Trip model so the rest of the app can use it.
 require('./travlr');
 module.exports = mongoose;

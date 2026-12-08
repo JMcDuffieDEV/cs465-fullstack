@@ -1,4 +1,4 @@
-// Check that the schema rejects bad data. This needs no database connection.
+// Make sure bad trip data gets rejected. No database is needed for this test.
 const assert = require('assert');
 const Trip = require('./travlr');
 
@@ -9,7 +9,7 @@ const good = {
 };
 
 (async () => {
-await new Trip(good).validate(); // Fails if a valid trip is rejected.
+await new Trip(good).validate(); // The test stops here if a good trip is rejected.
 
 
 const bad = {

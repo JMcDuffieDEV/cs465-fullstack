@@ -2,7 +2,7 @@ var express = require('express');
 var router = express.Router();
 var controller = require('../controllers/main');
 
-// Show the main pages.
+// Connect each main page address to its page.
 router.get('/', controller.index);
 router.get('/news', controller.news);
 router.get('/about', controller.about);
