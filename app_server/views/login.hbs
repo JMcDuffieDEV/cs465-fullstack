@@ -1,0 +1,17 @@
+			<div id="contents">
+				<div class="box">
+					<div>
+						<div class="body">
+							<h1>Log In</h1>
+							{{#if message}}<p><strong>{{message}}</strong></p>{{/if}}
+							<form class="account" action="/login" method="post">
+								<input type="hidden" name="next" value="{{next}}">
+								<label>Email <input type="email" name="email" value="{{email}}" autocomplete="username" required></label>
+								<label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+								<button type="submit">Log In</button>
+							</form>
+							<p>New here? <a href="/register">Create an account</a>.</p>
+						</div>
+					</div>
+				</div>
+			</div>

@@ -2,6 +2,16 @@
 				<div id="logo">
 					<a href="/"><img src="/images/logo.png" alt="LOGO" height="100" width="200"></a>
 				</div>
+				<div id="account">
+					{{#if user}}
+					<span>Hi, {{user.name}}</span>
+					<a href="/reservations">My Itinerary</a>
+					<a href="/logout">Log Out</a>
+					{{else}}
+					<a href="/login">Log In</a>
+					<a href="/register">Sign Up</a>
+					{{/if}}
+				</div>
 				<div id="navigation">
 					<ul>
 						<li{{#if (eq page "index")}} class="selected"{{/if}}>

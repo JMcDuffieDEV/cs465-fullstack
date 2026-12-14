@@ -1,0 +1,26 @@
+			<div id="contents">
+				<div class="box">
+					<div>
+						<div class="body">
+							<h1>My Itinerary</h1>
+							{{#if message}}<p><strong>{{message}}</strong></p>{{/if}}
+							{{#each bookings}}
+							<div class="booking">
+								<h2>{{name}}</h2>
+								<p>
+									{{formatDate start}}{{#if end}} to {{formatDate end}}{{/if}} &middot; {{length}}<br>
+									{{resort}}<br>
+									Travelers: {{travelers}} &middot; ${{perPerson}} per person &middot; <strong>Total ${{total}}</strong>
+								</p>
+								{{#unless listed}}<p>This package is no longer listed. Please call us at 1-800-999-9999.</p>{{/unless}}
+								<form action="/reservations/{{_id}}/cancel" method="post">
+									<button type="submit">Cancel booking</button>
+								</form>
+							</div>
+							{{else}}
+							<p>You have no trips booked yet. <a href="/travel">Find one</a>.</p>
+							{{/each}}
+						</div>
+					</div>
+				</div>
+			</div>

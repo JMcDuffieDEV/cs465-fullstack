@@ -543,3 +543,33 @@ hr {
 #connect a.googleplus:hover {
 	background-position: 0 -197px;
 }
+
+/*------------------------------ ACCOUNT AND BOOKING ------------------------------*/
+#account {
+	float: right;
+	margin: 10px 49px 0 0;
+	font: bold 14px/20px Arial, Helvetica, sans-serif;
+	color: #fff;
+}
+#account a {
+	color: #fff;
+	margin-left: 14px;
+}
+form.account label {
+	display: block;
+	color: #5a4535;
+	margin-bottom: 12px;
+}
+form.account input {
+	display: block;
+	width: 280px;
+	padding: 4px;
+}
+form.account button {
+	margin-bottom: 20px;
+}
+div.booking {
+	border-bottom: 1px solid #ccc;
+	margin-bottom: 24px;
+	padding-bottom: 20px;
+}

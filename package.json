@@ -8,7 +8,8 @@
     "verify": "node app_api/models/verify.js",
     "test": "node app_api/models/validate.test.js && node app_api/models/seed.js && node app_api/models/verify.js",
     "test:security": "node app_api/security.test.js",
-    "make-admin": "node app_api/models/make-admin.js"
+    "make-admin": "node app_api/models/make-admin.js",
+    "test:booking": "node app_api/booking.test.js"
   },
   "dependencies": {
     "cookie-parser": "~1.4.4",

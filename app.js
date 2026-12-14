@@ -24,6 +24,8 @@ var travelRouter = require('./app_server/routes/travel');
 var roomsRouter = require('./app_server/routes/rooms');
 var mealsRouter = require('./app_server/routes/meals');
 var apiRouter = require('./app_api/routes/index');
+var accountRouter = require('./app_server/routes/account');
+var { readSession } = require('./app_server/session');
 
 var app = express();
 
@@ -60,7 +62,11 @@ app.use('/api', (req, res, next) => {
   next();
 });
 
+// Check for a logged-in customer before drawing any page.
+app.use(readSession);
+
 app.use('/', indexRouter);
+app.use('/', accountRouter);
 app.use('/users', usersRouter);
 app.use('/travel', travelRouter);
 app.use('/rooms', roomsRouter);

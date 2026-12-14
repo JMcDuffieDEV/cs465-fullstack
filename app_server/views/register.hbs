@@ -1,0 +1,18 @@
+			<div id="contents">
+				<div class="box">
+					<div>
+						<div class="body">
+							<h1>Sign Up</h1>
+							{{#if message}}<p><strong>{{message}}</strong></p>{{/if}}
+							<form class="account" action="/register" method="post">
+								<label>Name <input type="text" name="name" value="{{name}}" autocomplete="name" required></label>
+								<label>Email <input type="email" name="email" value="{{email}}" autocomplete="username" required></label>
+								<label>Password (8 or more characters) <input type="password" name="password" minlength="8" autocomplete="new-password" required></label>
+								<label>Re-type password <input type="password" name="confirm" minlength="8" autocomplete="new-password" required></label>
+								<button type="submit">Sign Up</button>
+							</form>
+							<p>Already have an account? <a href="/login">Log in</a>.</p>
+						</div>
+					</div>
+				</div>
+			</div>

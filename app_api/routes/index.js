@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const tripsController = require('../controllers/trips');
 const authController = require('../controllers/authentication');
+const bookingsController = require('../controllers/bookings');
 const { authenticateJWT, requireAdmin } = require('../config/auth');
 
 const adminOnly = [authenticateJWT, requireAdmin];
@@ -23,5 +24,13 @@ router
     .get(tripsController.tripsFindByCode)
     .put(adminOnly, tripsController.tripsUpdateTrip)
     .delete(adminOnly, tripsController.tripsDeleteTrip);
+
+// Bookings always belong to whoever owns the token.
+router
+    .route('/bookings')
+    .get(authenticateJWT, bookingsController.bookingsList)
+    .post(authenticateJWT, bookingsController.bookingsAdd);
+
+router.delete('/bookings/:bookingId', authenticateJWT, bookingsController.bookingsCancel);
 
 module.exports = router;

@@ -19,9 +19,10 @@ My CS 465 full stack project. Customers browse trips on an Express and Handlebar
 
 `npm test` checks the trip rules, reloads the sample trips and makes sure they saved correctly.
 `npm run test:security` tests sign-up, login, search and the protected endpoints. It cleans up after itself.
+`npm run test:booking` tests booking and the itinerary, through both the API and the web pages.
 
 ## Customer site
-On `/travel` you can search by location and highest price. Each trip also has its own page at `/travel/:tripCode`. Booking, payment and itineraries aren't built yet.
+On `/travel` you can search by location and highest price. Each trip also has its own page at `/travel/:tripCode`. Customers can sign up, log in, book an upcoming trip for 1 to 10 people, and see or cancel their bookings on `/reservations`. There's no payment step, and trips whose start date has passed can't be booked.
 
 ## REST API (`app_api`)
 The `/travel` page gets its trips from this API.
@@ -33,6 +34,10 @@ The `/travel` page gets its trips from this API.
 - `POST /api/trips` - add a trip (201; 400 for bad data, 409 for a duplicate code)
 - `PUT /api/trips/:tripCode` - update a trip (200; 400 or 404 on failure)
 - `DELETE /api/trips/:tripCode` - delete a trip (204; 404 if the code doesn't exist)
+
+- `GET /api/bookings` - your own bookings, soonest first (200; 401)
+- `POST /api/bookings` - `tripCode`, `travelers` (201; 400, 401, 404, 409 if already booked)
+- `DELETE /api/bookings/:bookingId` - cancel one of your bookings (204; 401, 404)
 
 Anyone can read trips. To add, change or delete one, send an administrator's token in the `Authorization: Bearer <token>` header. Without a valid token you get a 401, and a customer account gets a 403. Tokens last one hour.
 

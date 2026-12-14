@@ -41,7 +41,8 @@ const tripDetails = async (req, res, next) => {
             return next(); // An unknown code becomes the usual "not found" page.
         }
         const [trip] = await response.json();
-        res.render('trip-details', { title: trip.name, page: 'travel', trip });
+        const canBook = new Date(trip.start) > new Date();
+        res.render('trip-details', { title: trip.name, page: 'travel', trip, canBook });
     } catch (err) {
         next(err);
     }
