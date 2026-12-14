@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { of } from 'rxjs';
+import { mockToken } from '../data/mock-token';
 import { trips } from '../data/trips';
 import { TripDataService } from '../services/trip-data.service';
 import { TripCardComponent } from './trip-card.component';
@@ -8,7 +9,10 @@ import { TripCardComponent } from './trip-card.component';
 describe('TripCardComponent', () => {
   let service: jasmine.SpyObj<TripDataService>;
 
+  afterEach(() => localStorage.removeItem('travlr-token'));
+
   beforeEach(() => {
+    localStorage.setItem('travlr-token', mockToken());
     service = jasmine.createSpyObj<TripDataService>('TripDataService', ['deleteTrip']);
     TestBed.configureTestingModule({
       imports: [TripCardComponent],
@@ -29,6 +33,13 @@ describe('TripCardComponent', () => {
 
     expect(text).toContain('Gale Reef');
     expect(text).toContain('$799.00');
+  });
+
+  it('shows Edit and Delete only when logged in', () => {
+    expect(create().nativeElement.querySelectorAll('button').length).toBe(2);
+
+    localStorage.removeItem('travlr-token');
+    expect(create().nativeElement.querySelectorAll('button').length).toBe(0);
   });
 
   it('saves the trip code and opens the edit screen', () => {

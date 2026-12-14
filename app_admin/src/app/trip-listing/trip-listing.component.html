@@ -1,6 +1,6 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
-  <button type="button" class="btn btn-primary" (click)="addTrip()">Add Trip</button>
-  <span class="text-muted">{{ message }}</span>
+  <button *ngIf="isLoggedIn()" type="button" class="btn btn-primary" (click)="addTrip()">Add Trip</button>
+  <span class="text-muted ms-auto">{{ message }}</span>
 </div>
 
 <div class="row">

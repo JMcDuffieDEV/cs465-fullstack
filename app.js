@@ -1,12 +1,22 @@
+// Read settings such as JWT_SECRET from the .env file.
+require('dotenv').config({ quiet: true });
+if (!process.env.JWT_SECRET) {
+  throw new Error('JWT_SECRET is not set. Copy .env.example to .env and fill it in.');
+}
+
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var hbs = require('hbs');
+var passport = require('passport');
 
 // Connect to the database and set up the Trip model.
 require('./app_api/models/db');
+
+// Set up email and password login.
+require('./app_api/config/passport');
 
 var indexRouter = require('./app_server/routes/index');
 var usersRouter = require('./app_server/routes/users');
@@ -40,6 +50,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(passport.initialize());
 
 // Let the Angular admin site (on port 4200) call the API.
 app.use('/api', (req, res, next) => {

@@ -9,7 +9,7 @@
     <p class="text-muted">Starts {{ trip.start | date:'longDate':'UTC' }}</p>
     <div class="card-text" [innerHTML]="trip.description"></div>
   </div>
-  <div class="card-footer d-flex gap-2">
+  <div class="card-footer d-flex gap-2" *ngIf="isLoggedIn()">
     <button type="button" class="btn btn-info btn-sm" (click)="editTrip(trip)">Edit Trip</button>
     <button type="button" class="btn btn-outline-danger btn-sm" (click)="deleteTrip(trip)">Delete</button>
   </div>

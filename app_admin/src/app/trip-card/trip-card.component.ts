@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { Trip } from '../models/trip';
+import { AuthenticationService } from '../services/authentication.service';
 import { TripDataService } from '../services/trip-data.service';
 
 // Shows a single trip with its Edit and Delete buttons.
@@ -15,7 +16,15 @@ export class TripCardComponent {
   @Input() trip!: Trip;
   @Output() deleted = new EventEmitter<void>();
 
-  constructor(private router: Router, private tripDataService: TripDataService) {}
+  constructor(
+    private router: Router,
+    private tripDataService: TripDataService,
+    private authenticationService: AuthenticationService
+  ) {}
+
+  public isLoggedIn(): boolean {
+    return this.authenticationService.isLoggedIn();
+  }
 
   public editTrip(trip: Trip): void {
     localStorage.setItem('tripCode', trip.code);

@@ -1,0 +1,12 @@
+<nav class="navbar bg-light mb-3">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">Travlr Getaways Admin</a>
+    <div class="d-flex align-items-center gap-3">
+      <a *ngIf="!isLoggedIn()" class="nav-link" routerLink="/login">Log In</a>
+      <ng-container *ngIf="isLoggedIn()">
+        <span class="text-muted">{{ userName() }}</span>
+        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="onLogout()">Log Out</button>
+      </ng-container>
+    </div>
+  </div>
+</nav>
