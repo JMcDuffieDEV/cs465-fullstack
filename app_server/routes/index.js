@@ -7,5 +7,6 @@ router.get('/', controller.index);
 router.get('/news', controller.news);
 router.get('/about', controller.about);
 router.get('/contact', controller.contact);
+router.post('/contact', controller.sendMessage);
 
 module.exports = router;

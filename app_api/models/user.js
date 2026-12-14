@@ -12,6 +12,8 @@ const userSchema = new mongoose.Schema({
         match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'email must be a valid email address']
     },
     name: { type: String, required: true, trim: true },
+    // New accounts are customers. Only administrators may change trips.
+    role: { type: String, required: true, enum: ['customer', 'admin'], default: 'customer' },
     hash: { type: String, required: true },
     salt: { type: String, required: true }
 });
@@ -34,7 +36,7 @@ userSchema.methods.validPassword = function(password) {
 // Create a signed token that proves who the user is for the next hour.
 userSchema.methods.generateJWT = function() {
     return jwt.sign(
-        { _id: this._id, email: this.email, name: this.name },
+        { _id: this._id, email: this.email, name: this.name, role: this.role },
         process.env.JWT_SECRET,
         { algorithm: 'HS256', expiresIn: '1h' }
     );

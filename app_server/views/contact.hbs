@@ -3,7 +3,8 @@
 					<div>
 						<div id="contact" class="body">
 							<h1>Contact</h1>
-							<form action="index.html" method="post">
+							{{#if notice}}<p><strong>{{notice}}</strong></p>{{/if}}
+							<form action="/contact" method="post">
 								<table>
 									<tbody>
 										<tr>

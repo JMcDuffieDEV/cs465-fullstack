@@ -28,5 +28,35 @@
     "perPerson": "999.00",
     "image": "reef3.jpg",
     "description": "<p>Claire's Reef: Donec sed felis risus. Nulla facilisi. Donec a orci tellus, et auctor odio. Fusce ac orci nibh, quis semper arcu. Cras orci neque, euismod et accumsan ac, sagittis molestie lorem. Proin odio sapien, elementum at tempor non.</p><p>Vulputate eget libero. In hac habitasse platea dictumst. Integer purus justo, egestas eu consectetur eu, cursus in tortor. Quisque nec nunc ac mi ultrices iaculis.</p>"
+  },
+  {
+    "code": "SUNR270115",
+    "name": "Sunset Reef",
+    "length": "7 nights / 8 days",
+    "start": "2027-01-15T00:00:00Z",
+    "resort": "Palm Point, Sunset Reef Resort",
+    "perPerson": "1399.00",
+    "image": "reef2.jpg",
+    "description": "<p>Sunset Reef: guided evening dives, a quiet lagoon, and west-facing rooms.</p>"
+  },
+  {
+    "code": "BARB270308",
+    "name": "Barbados Shallows",
+    "length": "5 nights / 6 days",
+    "start": "2027-03-08T00:00:00Z",
+    "resort": "Castaway Cove, Barbados",
+    "perPerson": "1299.00",
+    "image": "reef1.jpg",
+    "description": "<p>Barbados Shallows: warm, clear water, guided reef snorkeling and a beachfront room at Castaway Cove.</p>"
+  },
+  {
+    "code": "TAHI270522",
+    "name": "Tahiti Lagoon",
+    "length": "6 nights / 7 days",
+    "start": "2027-05-22T00:00:00Z",
+    "resort": "Hedonist Haven, Tahiti",
+    "perPerson": "1799.00",
+    "image": "reef3.jpg",
+    "description": "<p>Tahiti Lagoon: two guided dives, a lagoon cruise and six nights beside the water.</p>"
   }
 ]

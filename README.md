@@ -20,10 +20,13 @@ Express + Handlebars site for the CS 465 full stack project, backed by MongoDB t
 `npm test` runs validation, reseeds, then verifies.
 `npm run test:security` checks registration, login and the protected endpoints with temporary mock data.
 
+## Customer site
+`/travel` searches trips by location and maximum price, and `/travel/:tripCode` shows one trip. Booking, payment and itineraries are not included.
+
 ## REST API (`app_api`)
 The `/travel` page gets its trips from this API.
 
-- `GET /api/trips` - all trips, sorted by start date
+- `GET /api/trips` - all trips, sorted by start date. Optional search: `?location=` (name or resort) and `?maxPrice=` (per person)
 - `GET /api/trips/:tripCode` - a one-item array with the matching trip (404 if the code doesn't exist)
 - `POST /api/register` - `name`, `email`, `password` (8+ characters); returns a token (201; 400, 409 if the email is taken)
 - `POST /api/login` - `email`, `password`; returns a token (200; 400, 401)
@@ -31,15 +34,15 @@ The `/travel` page gets its trips from this API.
 - `PUT /api/trips/:tripCode` - update a trip (200; 400 or 404 on failure)
 - `DELETE /api/trips/:tripCode` - delete a trip (204; 404 if the code doesn't exist)
 
-`POST`, `PUT` and `DELETE` on trips need an `Authorization: Bearer <token>` header and answer 401 without a valid one. Reading trips is public. Tokens expire after one hour.
+`POST`, `PUT` and `DELETE` on trips need an administrator's `Authorization: Bearer <token>` header. They answer 401 without a valid token and 403 for a customer account. Reading trips is public. Tokens expire after one hour.
 
-Any signed-in user can change trips (there are no roles), and `/api/register` is open so accounts can be created for testing. Close or protect it before putting the site online.
+`/api/register` always creates a customer account. To make someone an administrator, run `npm run make-admin -- their@email` on the server, then have them log in again.
 
 ## Admin SPA (`app_admin`)
 Angular app for listing, adding, editing and deleting trips.
 
 1. Start the Express server (`npm start`)
 2. In `app_admin`: `npm install`, then `npm start` and open http://localhost:4200
-3. Create an account once with `POST /api/register` (for example from Postman), then choose Log In
+3. Create an account once with `POST /api/register` (for example from Postman), make it an administrator with `npm run make-admin -- their@email`, then choose Log In
 
 The Add, Edit and Delete controls appear only while logged in. `npm test` in `app_admin` runs the component and login tests.

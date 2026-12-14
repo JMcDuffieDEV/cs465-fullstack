@@ -3,6 +3,12 @@
 					<div>
 						<div class="body">
 							<h1>Travel</h1>
+							<form action="/travel" method="get">
+								<label>Location <input type="text" name="location" value="{{search.location}}"></label>
+								<label>Max price per person <input type="number" name="maxPrice" min="0" value="{{search.maxPrice}}"></label>
+								<button type="submit">Search</button>
+								<a href="/travel">Clear</a>
+							</form>
 							{{#if message}}<p>{{message}}</p>{{/if}}
 							<ul id="sites">
 								{{#each trips}}

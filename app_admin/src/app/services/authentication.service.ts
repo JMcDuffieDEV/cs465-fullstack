@@ -41,7 +41,8 @@ export class AuthenticationService {
       return false;
     }
     try {
-      return readPayload(token).exp > Date.now() / 1000;
+      const { exp, role } = readPayload(token);
+      return role === 'admin' && exp > Date.now() / 1000;
     } catch {
       return false;
     }
@@ -55,15 +56,15 @@ export class AuthenticationService {
     return { email, name };
   }
 
+  // This site is for administrators, so a customer's token is never kept.
   public login(email: string, password: string): Observable<AuthResponse> {
-    return this.tripDataService
-      .login(email, password)
-      .pipe(tap((response) => this.saveToken(response.token)));
-  }
-
-  public register(user: User, password: string): Observable<AuthResponse> {
-    return this.tripDataService
-      .register(user, password)
-      .pipe(tap((response) => this.saveToken(response.token)));
+    return this.tripDataService.login(email, password).pipe(
+      tap((response) => {
+        if (readPayload(response.token).role !== 'admin') {
+          throw { error: { message: 'This account is not an administrator' } };
+        }
+        this.saveToken(response.token);
+      })
+    );
   }
 }

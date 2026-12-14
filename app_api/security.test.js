@@ -51,14 +51,21 @@ const run = async () => {
     await check('missing fields', 400, 'POST', '/register', { body: { email: user.email } });
     await check('invalid email', 400, 'POST', '/register', { body: { ...user, email: 'nope' } });
     await check('short password', 400, 'POST', '/register', { body: { ...user, password: 'abc' } });
-    const registered = await check('new user', 201, 'POST', '/register', { body: user });
-    assert.ok(registered.body.token);
+    const registered = await check('new user', 201, 'POST', '/register', { body: { ...user, role: 'admin' } });
+    assert.strictEqual(jwt.decode(registered.body.token).role, 'customer', 'register must not grant admin');
     await check('same email again', 409, 'POST', '/register', { body: user });
 
     const saved = await User.findOne({ email: user.email }).lean();
     assert.ok(saved.hash && saved.salt && !JSON.stringify(saved).includes(user.password));
     console.log('  ok       password is stored only as a salted hash');
     passed++;
+
+    console.log('A customer account cannot change trips');
+    const customer = registered.body.token;
+    await check('customer POST', 403, 'POST', '/trips', { token: customer, body: trip });
+    await check('customer PUT', 403, 'PUT', '/trips/GALR210315', { token: customer, body: { perPerson: '1.00' } });
+    await check('customer DELETE', 403, 'DELETE', '/trips/GALR210315', { token: customer });
+    await User.updateOne({ email: user.email }, { role: 'admin' });
 
     console.log('Login');
     await check('missing password', 400, 'POST', '/login', { body: { email: user.email } });
@@ -103,6 +110,16 @@ const run = async () => {
     console.log('Public reads stay open');
     await check('list trips without a token', 200, 'GET', '/trips');
     await check('one trip without a token', 200, 'GET', `/trips/${trip.code}`);
+
+    console.log('Search');
+    const codes = async (query) =>
+        (await check(`search ${query}`, 200, 'GET', `/trips?${query}`)).body.map(t => t.code);
+    assert.ok((await codes('location=test+cove')).includes(trip.code));
+    assert.ok((await codes('maxPrice=699')).includes(trip.code));
+    assert.ok(!(await codes('maxPrice=698.99')).includes(trip.code));
+    assert.ok(!(await codes('location=test+cove&maxPrice=1')).includes(trip.code));
+    assert.deepStrictEqual(await codes('location=.*'), []);
+    assert.ok((await codes('location[$ne]=x&maxPrice=abc')).includes(trip.code));
 
     console.log('CRUD with a valid token');
     await check('update trip', 200, 'PUT', `/trips/${trip.code}`, { token, body: { perPerson: '749.00' } });

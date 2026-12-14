@@ -16,9 +16,18 @@ function contact(req, res) {
   res.render('contact', { title: 'Contact', page: 'contact' });
 }
 
+// Messages aren't delivered yet, so say so instead of pretending they were sent.
+function sendMessage(req, res) {
+  res.render('contact', {
+    title: 'Contact', page: 'contact',
+    notice: 'Online messages are not available yet. Please call 1-800-999-9999.'
+  });
+}
+
 module.exports = {
   index: index,
   news: news,
   about: about,
-  contact: contact
+  contact: contact,
+  sendMessage: sendMessage
 };

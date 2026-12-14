@@ -3,7 +3,6 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { AuthResponse } from '../models/auth-response';
 import { Trip } from '../models/trip';
-import { User } from '../models/user';
 
 export const API_URL = 'http://localhost:3000/api';
 
@@ -16,10 +15,6 @@ export class TripDataService {
 
   login(email: string, password: string): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${API_URL}/login`, { email, password });
-  }
-
-  register(user: User, password: string): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${API_URL}/register`, { ...user, password });
   }
 
   getTrips(): Observable<Trip[]> {

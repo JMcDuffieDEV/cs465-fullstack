@@ -1,9 +1,27 @@
 const Trip = require('../models/travlr');
 
-// Send back all the trips, with the earliest start date first.
+// Turn the search boxes into a database filter. Both are optional.
+const searchFilter = ({ location, maxPrice }) => {
+    const filter = {};
+
+    if (typeof location === 'string' && location.trim()) {
+        // Escape the text so it is searched for literally.
+        const text = location.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        filter.$or = [{ name: new RegExp(text, 'i') }, { resort: new RegExp(text, 'i') }];
+    }
+
+    // The price is stored as text, so convert it before comparing.
+    const price = Number(maxPrice);
+    if (typeof maxPrice === 'string' && maxPrice.trim() && price >= 0) {
+        filter.$expr = { $lte: [{ $toDouble: '$perPerson' }, price] };
+    }
+    return filter;
+};
+
+// Send back the matching trips, with the earliest start date first.
 const tripsList = async (req, res) => {
     try {
-        const trips = await Trip.find({}).sort({ start: 1 }).lean().exec();
+        const trips = await Trip.find(searchFilter(req.query)).sort({ start: 1 }).lean().exec();
         res.status(200).json(trips);
     } catch (err) {
         res.status(500).json({ message: 'Could not read trips', error: err.message });

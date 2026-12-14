@@ -18,4 +18,12 @@ const authenticateJWT = (req, res, next) => {
     next();
 };
 
-module.exports = authenticateJWT;
+// Use after authenticateJWT: a signed-in customer is still not an administrator.
+const requireAdmin = (req, res, next) => {
+    if (req.auth.role !== 'admin') {
+        return res.status(403).json({ message: 'Administrator access required' });
+    }
+    next();
+};
+
+module.exports = { authenticateJWT, requireAdmin };

@@ -58,6 +58,16 @@ describe('Login security', () => {
     expect(auth.getCurrentUser()).toEqual({ email: 'tester@example.com', name: 'Tester' });
   });
 
+  it('does not keep a customer token on the admin site', () => {
+    let message = '';
+    auth.login('customer@example.com', 'secret-word')
+      .subscribe({ error: (e) => (message = e.error.message) });
+    server.expectOne(`${API_URL}/login`).flush({ token: mockToken(3600, 'customer') });
+
+    expect(message).toBe('This account is not an administrator');
+    expect(auth.getToken()).toBe('');
+  });
+
   it('stays logged out after a failed login', () => {
     auth.login('tester@example.com', 'wrong').subscribe({ error: () => {} });
     server.expectOne(`${API_URL}/login`).flush({}, { status: 401, statusText: 'Unauthorized' });
