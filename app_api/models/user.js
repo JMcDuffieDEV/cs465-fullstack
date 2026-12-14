@@ -27,8 +27,8 @@ userSchema.methods.setPassword = function(password) {
     this.hash = hashPassword(password, this.salt).toString('hex');
 };
 
-// Check a password against the stored hash. The comparison takes the same time
-// whether or not it matches, so it gives nothing away.
+// Check a password against the saved hash. timingSafeEqual takes the same time
+// either way, so the response time gives no clues.
 userSchema.methods.validPassword = function(password) {
     return crypto.timingSafeEqual(Buffer.from(this.hash, 'hex'), hashPassword(password, this.salt));
 };

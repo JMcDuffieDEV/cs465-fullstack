@@ -33,8 +33,8 @@ export class AuthenticationService {
     this.storage.removeItem(TOKEN_KEY);
   }
 
-  // Logged in means we hold a token that has not expired. This only decides what
-  // to show; the server checks the signature on every protected request.
+  // You're logged in if there's an admin token that hasn't expired. This only
+  // controls what the screen shows. The server still checks every protected request.
   public isLoggedIn(): boolean {
     const token = this.getToken();
     if (!token) {

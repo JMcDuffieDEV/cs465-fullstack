@@ -3,8 +3,8 @@ const User = require('../models/user');
 
 const MIN_PASSWORD_LENGTH = 8;
 
-// Every listed field must be filled-in text. This also blocks objects that
-// could be used to tamper with a database query.
+// Each field must be text and not empty. This also stops someone from sending
+// an object that would change the database query.
 const hasText = (body, fields) =>
     fields.every(f => body && typeof body[f] === 'string' && body[f].trim() !== '');
 

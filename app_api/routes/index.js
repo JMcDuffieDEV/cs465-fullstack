@@ -6,7 +6,7 @@ const { authenticateJWT, requireAdmin } = require('../config/auth');
 
 const adminOnly = [authenticateJWT, requireAdmin];
 
-// Creating an account and logging in are how you get a token, so they are open.
+// Anyone can register or log in, since that's how you get a token.
 router.route('/register').post(authController.register);
 router.route('/login').post(authController.login);
 

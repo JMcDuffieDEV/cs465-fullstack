@@ -1,12 +1,12 @@
 # Travlr Getaways
 
-Express + Handlebars site for the CS 465 full stack project, backed by MongoDB through Mongoose.
+My CS 465 full stack project. Customers browse trips on an Express and Handlebars site, and administrators manage them in an Angular app. The data lives in MongoDB.
 
 ## Setup
-1. Install and start MongoDB locally (default `mongodb://127.0.0.1/travlr`; set `DB_HOST` to override the host).
+1. Install MongoDB and start it. The app connects to `mongodb://127.0.0.1/travlr`. To use another host, set `DB_HOST`.
 2. `npm install`
-3. Copy `.env.example` to `.env` and set `JWT_SECRET` to a long random string (the file explains how). The server will not start without it.
-4. `npm run seed` - empties the `trips` collection and loads `data/trips.json`
+3. Copy `.env.example` to `.env` and give `JWT_SECRET` a long random value. The file shows how to make one. The server won't start without it.
+4. `npm run seed` to load the sample trips. This replaces any trips already in the database.
 5. `npm start` and open http://localhost:3000/travel
 
 ## Database files (`app_api/models`)
@@ -17,11 +17,11 @@ Express + Handlebars site for the CS 465 full stack project, backed by MongoDB t
 - `validate.test.js` - confirms the schema rejects bad data
 - `user.js` - user schema; stores a salted PBKDF2 hash, never the password
 
-`npm test` runs validation, reseeds, then verifies.
-`npm run test:security` checks registration, login and the protected endpoints with temporary mock data.
+`npm test` checks the trip rules, reloads the sample trips and makes sure they saved correctly.
+`npm run test:security` tests sign-up, login, search and the protected endpoints. It cleans up after itself.
 
 ## Customer site
-`/travel` searches trips by location and maximum price, and `/travel/:tripCode` shows one trip. Booking, payment and itineraries are not included.
+On `/travel` you can search by location and highest price. Each trip also has its own page at `/travel/:tripCode`. Booking, payment and itineraries aren't built yet.
 
 ## REST API (`app_api`)
 The `/travel` page gets its trips from this API.
@@ -34,9 +34,9 @@ The `/travel` page gets its trips from this API.
 - `PUT /api/trips/:tripCode` - update a trip (200; 400 or 404 on failure)
 - `DELETE /api/trips/:tripCode` - delete a trip (204; 404 if the code doesn't exist)
 
-`POST`, `PUT` and `DELETE` on trips need an administrator's `Authorization: Bearer <token>` header. They answer 401 without a valid token and 403 for a customer account. Reading trips is public. Tokens expire after one hour.
+Anyone can read trips. To add, change or delete one, send an administrator's token in the `Authorization: Bearer <token>` header. Without a valid token you get a 401, and a customer account gets a 403. Tokens last one hour.
 
-`/api/register` always creates a customer account. To make someone an administrator, run `npm run make-admin -- their@email` on the server, then have them log in again.
+New accounts are always customers. To make someone an administrator, run `npm run make-admin -- their@email` on the server and have them log in again.
 
 ## Admin SPA (`app_admin`)
 Angular app for listing, adding, editing and deleting trips.
@@ -45,4 +45,4 @@ Angular app for listing, adding, editing and deleting trips.
 2. In `app_admin`: `npm install`, then `npm start` and open http://localhost:4200
 3. Create an account once with `POST /api/register` (for example from Postman), make it an administrator with `npm run make-admin -- their@email`, then choose Log In
 
-The Add, Edit and Delete controls appear only while logged in. `npm test` in `app_admin` runs the component and login tests.
+You'll only see the Add, Edit and Delete buttons while logged in. Run `npm test` inside `app_admin` to test the screens and login.

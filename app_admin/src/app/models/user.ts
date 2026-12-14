@@ -1,4 +1,4 @@
-// The parts of a user the admin site needs. Passwords are never kept here.
+// The user details the admin site needs. The password is never stored here.
 export interface User {
   email: string;
   name: string;

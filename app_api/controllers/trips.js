@@ -5,7 +5,7 @@ const searchFilter = ({ location, maxPrice }) => {
     const filter = {};
 
     if (typeof location === 'string' && location.trim()) {
-        // Escape the text so it is searched for literally.
+        // Escape special characters so we search for exactly what was typed.
         const text = location.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         filter.$or = [{ name: new RegExp(text, 'i') }, { resort: new RegExp(text, 'i') }];
     }

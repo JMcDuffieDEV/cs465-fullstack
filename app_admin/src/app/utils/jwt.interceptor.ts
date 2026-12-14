@@ -5,12 +5,12 @@ import { catchError, throwError } from 'rxjs';
 import { AuthenticationService } from '../services/authentication.service';
 import { API_URL } from '../services/trip-data.service';
 
-// Adds the login token to every call to our API, so no service has to do it itself.
+// Adds the login token to our API calls, so the services don't have to.
 export const jwtInterceptor: HttpInterceptorFn = (request, next) => {
   const auth = inject(AuthenticationService);
   const router = inject(Router);
 
-  // Never send the token to another site, and login itself does not need one.
+  // Only our own API gets the token. Login and register don't need it.
   const isAuthCall = [`${API_URL}/login`, `${API_URL}/register`].includes(request.url);
   if (isAuthCall || !request.url.startsWith(`${API_URL}/`)) {
     return next(request);
